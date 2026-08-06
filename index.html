@@ -1,0 +1,1067 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natália Duarte ❤️ Jardeson Cavalcante</title>
+
+    <style>
+        :root {
+            --primary: #ff0050;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           FUNDO CINEMATOGRÁFICO
+           ========================================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(255, 0, 80, .15), transparent 40%);
+            z-index: -5;
+        }
+
+        /* =========================================
+           GRAIN
+           ========================================= */
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            background: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+            opacity: .15;
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        /* =========================================
+           ESTRELAS
+           ========================================= */
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: .8;
+            animation: twinkle 4s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .2; }
+            50% { opacity: 1; }
+        }
+
+        /* =========================================
+           PARTÍCULAS
+           ========================================= */
+
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: white;
+            opacity: .5;
+            animation: float 15s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           BOTÃO MÚSICA
+           ========================================= */
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff0050, #ff7aa5);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 0 30px rgba(255, 0, 80, .7);
+            transition: .3s;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        /* =========================================
+           INTRO
+           ========================================= */
+
+        .intro {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ff0050, #ffd1e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub {
+            opacity: .8;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* =========================================
+           FRAME
+           ========================================= */
+
+        .phone-frame {
+            position: relative;
+            width: 330px;
+            height: 620px;
+            border: 10px solid #1d1d1d;
+            border-radius: 40px;
+            overflow: hidden;
+            background: #111;
+            box-shadow: 0 0 80px rgba(255, 0, 80, .4), inset 0 0 20px rgba(255, 255, 255, .05);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: zoom 12s infinite alternate;
+            filter: brightness(.85);
+        }
+
+        @keyframes zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .9), transparent 50%);
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 10;
+            text-shadow: 0 0 20px black;
+        }
+
+        /* =========================================
+           SCROLL
+           ========================================= */
+
+        .scroll {
+            margin-top: 25px;
+            animation: bounce 2s infinite;
+            opacity: .7;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* =========================================
+           CONTADOR
+           ========================================= */
+
+        .counter {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #000, #160008);
+        }
+
+        .counter h2 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .box {
+            min-width: 120px;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 0, 80, .3);
+            backdrop-filter: blur(10px);
+            transition: .3s;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 0, 80, .3);
+        }
+
+        .box span {
+            display: block;
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* =========================================
+           TEXTOS
+           ========================================= */
+
+        .texts {
+            padding: 120px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 0, 80, .2);
+            line-height: 1.9;
+            font-size: 1.15rem;
+            box-shadow: 0 0 30px rgba(255, 0, 80, .08);
+        }
+
+        /* =========================================
+           TIMELINE
+           ========================================= */
+
+        .timeline {
+            padding: 120px 20px;
+            background: #090909;
+        }
+
+        .timeline-wrap {
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+        }
+
+        .timeline-wrap::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: rgba(255, 0, 80, .4);
+            transform: translateX(-50%);
+        }
+
+        .time-item {
+            width: 50%;
+            padding: 30px;
+            position: relative;
+        }
+
+        .time-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .time-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .time-content {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 0, 80, .2);
+            padding: 25px;
+            border-radius: 25px;
+        }
+
+        .time-item::after {
+            content: "❤";
+            position: absolute;
+            top: 40px;
+            right: -14px;
+            color: var(--primary);
+        }
+
+        .time-item:nth-child(even)::after {
+            left: -14px;
+        }
+
+        /* =========================================
+           GALERIA HORIZONTAL
+           ========================================= */
+
+        .gallery {
+            padding: 120px 20px;
+        }
+
+        .horizontal-gallery {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .horizontal-gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .horizontal-gallery::-webkit-scrollbar-thumb {
+            background: rgba(255, 0, 80, .6);
+            border-radius: 20px;
+        }
+
+        .horizontal-gallery img {
+            min-width: 280px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 30px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: .5s;
+            box-shadow: 0 0 30px rgba(255, 0, 80, .2);
+        }
+
+        .horizontal-gallery img:hover {
+            transform: scale(1.04);
+        }
+
+        /* =========================================
+           LIGHTBOX
+           ========================================= */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50000;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+        }
+
+        /* =========================================
+           CARTAS
+           ========================================= */
+
+        .letters {
+            padding: 120px 20px;
+            background: #080808;
+        }
+
+        .letter-wrap {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .letter {
+            width: 260px;
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .letter-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 1s;
+            transform-style: preserve-3d;
+        }
+
+        .letter.open .letter-inner {
+            transform: rotateY(180deg);
+        }
+
+        .letter-front,
+        .letter-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            backface-visibility: hidden;
+        }
+
+        .letter-front {
+            background: linear-gradient(135deg, #ff0050, #ff7ca7);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .letter-back {
+            background: #111;
+            border: 1px solid rgba(255, 0, 80, .3);
+            transform: rotateY(180deg);
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           CORAÇÃO
+           ========================================= */
+
+        .pop {
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .big-heart {
+            width: 170px;
+            height: 170px;
+            background: var(--primary);
+            margin: 60px auto;
+            position: relative;
+            transform: rotate(-45deg);
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 60px rgba(255, 0, 80, .7);
+        }
+
+        .big-heart::before,
+        .big-heart::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .big-heart::before {
+            top: -85px;
+            left: 0;
+        }
+
+        .big-heart::after {
+            left: 85px;
+            top: 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.08); }
+        }
+
+        #phrase {
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #ffd8e5;
+            min-height: 80px;
+        }
+
+        /* =========================================
+           EXPLOSÃO
+           ========================================= */
+
+        .explosion {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff0050;
+            animation: explode .8s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            to {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           FINAL
+           ========================================= */
+
+        .final {
+            padding: 140px 20px;
+            text-align: center;
+            background: linear-gradient(to top, #000, #19000a);
+        }
+
+        .final h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .final p {
+            max-width: 900px;
+            margin: auto;
+            line-height: 2;
+            font-size: 1.2rem;
+        }
+
+        .forever-btn {
+            margin-top: 50px;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #ff0050, #ff8ab3);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 0 30px rgba(255, 0, 80, .5);
+        }
+
+        .forever-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .final-screen {
+            position: fixed;
+            inset: 0;
+            background: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 999999;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .final-screen h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: #ff4d88;
+        }
+
+        .final-screen p {
+            max-width: 700px;
+            line-height: 2;
+            font-size: 1.4rem;
+        }
+
+        /* =========================================
+           HEARTS
+           ========================================= */
+
+        .heart {
+            position: fixed;
+            color: #ff0050;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           RESPONSIVO
+           ========================================= */
+
+        @media(max-width:768px) {
+            .main-title {
+                font-size: 2.3rem;
+            }
+
+            .phone-frame {
+                width: 90%;
+                max-width: 330px;
+                height: 580px;
+            }
+
+            .section-title,
+            .counter h2,
+            .final h2 {
+                font-size: 2rem;
+            }
+
+            .timeline-wrap::before {
+                left: 20px;
+            }
+
+            .time-item {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 20px;
+                left: 0 !important;
+                text-align: left !important;
+            }
+
+            .time-item::after {
+                left: 8px !important;
+            }
+
+            .horizontal-gallery img {
+                min-width: 220px;
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grain"></div>
+    <div class="stars"></div>
+
+    <button class="music-control" onclick="toggleMusic()">🎵</button>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <h1 class="main-title">Natália Duarte ❤️ Jardeson Cavalcante</h1>
+        <p class="sub">Nossa história de amor ✨</p>
+
+        <div class="phone-frame">
+            <div class="slide active"><img src="img/01.jpg"></div>
+            <div class="slide"><img src="img/02.jpg"></div>
+            <div class="slide"><img src="img/03.jpg"></div>
+            <div class="slide"><img src="img/04.jpg"></div>
+            <div class="slide"><img src="img/05.jpg"></div>
+            <div class="slide"><img src="img/06.jpg"></div>
+            <div class="slide"><img src="img/07.jpg"></div>
+            <div class="slide"><img src="img/08.jpg"></div>
+            <div class="slide"><img src="img/09.jpg"></div>
+            <div class="slide"><img src="img/10.jpg"></div>
+            <div class="slide"><img src="img/11.jpg"></div>
+            <div class="slide"><img src="img/12.jpg"></div>
+            <div class="slide"><img src="img/13.jpg"></div>
+            <div class="slide"><img src="img/14.jpg"></div>
+            <div class="slide"><img src="img/15.jpg"></div>
+            <div class="slide"><img src="img/16.jpg"></div>
+            <div class="slide"><img src="img/17.jpg"></div>
+            <div class="slide"><img src="img/18.jpg"></div>
+
+            <div class="overlay"></div>
+
+            <div class="overlay-text" id="slideText">
+                Você é meu lugar favorito ❤️
+            </div>
+        </div>
+
+        <div class="scroll">
+            Role para baixo ↓
+        </div>
+    </section>
+
+    <!-- CONTADOR -->
+    <section class="counter">
+        <h2>Nosso Tempo Juntos ⏳</h2>
+
+        <div class="timer">
+            <div class="box">
+                <span id="d">0</span> Dias
+            </div>
+            <div class="box">
+                <span id="h">0</span> Horas
+            </div>
+            <div class="box">
+                <span id="m">0</span> Minutos
+            </div>
+            <div class="box">
+                <span id="s">0</span> Segundos
+            </div>
+        </div>
+    </section>
+
+    <!-- TEXTOS -->
+    <section class="texts">
+        <h2 class="section-title">O Que Você Significa Para Mim ❤️</h2>
+
+        <div class="card">
+            Você transformou minha vida completamente. Cada sorriso seu ilumina meu mundo e cada abraço me faz sentir que encontrei meu verdadeiro lar.
+        </div>
+
+        <div class="card">
+            Amar você é viver os melhores momentos da minha vida todos os dias. Você é minha paz, meu amor e meu maior sonho realizado.
+        </div>
+
+        <div class="card">
+            Não importa quanto tempo passe, meu coração sempre vai escolher você. Em cada vida, em cada universo, em cada possibilidade.
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline">
+        <h2 class="section-title">Nossa História 💞</h2>
+
+        <div class="timeline-wrap">
+            <div class="time-item">
+                <div class="time-content">
+                    <h3>12 Junho 2023 ❤️</h3>
+                    <p>O começo da nossa história.</p>
+                </div>
+            </div>
+
+            <div class="time-item">
+                <div class="time-content">
+                    <h3>Primeiro Momento Especial ✨</h3>
+                    <p>Quando percebi que você era diferente de tudo.</p>
+                </div>
+            </div>
+
+            <div class="time-item">
+                <div class="time-content">
+                    <h3>Nosso Amor 🌹</h3>
+                    <p>Cada dia juntos virou uma lembrança inesquecível.</p>
+                </div>
+            </div>
+
+            <div class="time-item">
+                <div class="time-content">
+                    <h3>Para Sempre ♾️</h3>
+                    <p>Porque nosso amor não tem fim.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA HORIZONTAL -->
+    <section class="gallery">
+        <h2 class="section-title">Nossos Momentos 📸</h2>
+
+        <div class="horizontal-gallery">
+            <img src="img/01.jpg">
+            <img src="img/02.jpg">
+            <img src="img/03.jpg">
+            <img src="img/04.jpg">
+            <img src="img/05.jpg">
+            <img src="img/06.jpg">
+            <img src="img/07.jpg">
+            <img src="img/08.jpg">
+            <img src="img/09.jpg">
+            <img src="img/10.jpg">
+            <img src="img/11.jpg">
+            <img src="img/12.jpg">
+            <img src="img/13.jpg">
+            <img src="img/14.jpg">
+            <img src="img/15.jpg">
+            <img src="img/16.jpg">
+            <img src="img/17.jpg">
+            <img src="img/18.jpg">
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <img id="lightboxImg">
+    </div>
+
+    <!-- CARTAS -->
+    <section class="letters">
+        <h2 class="section-title">Cartas de Amor 💌</h2>
+
+        <div class="letter-wrap">
+            <div class="letter">
+                <div class="letter-inner">
+                    <div class="letter-front">Clique Para Abrir ❤️</div>
+                    <div class="letter-back">Você é a melhor parte da minha vida.</div>
+                </div>
+            </div>
+
+            <div class="letter">
+                <div class="letter-inner">
+                    <div class="letter-front">Abra Esta Carta ✨</div>
+                    <div class="letter-back">Meu coração sempre será seu.</div>
+                </div>
+            </div>
+
+            <div class="letter">
+                <div class="letter-inner">
+                    <div class="letter-front">Mensagem Especial 💖</div>
+                    <div class="letter-back">Você é meu sonho realizado.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORAÇÃO -->
+    <section class="pop">
+        <h2 class="section-title">Estoure o Coração ❤️</h2>
+
+        <div class="big-heart" onclick="explodeHeart(event)"></div>
+
+        <div id="phrase">Clique no coração ✨</div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final">
+        <h2>Eu Amo Você ❤️</h2>
+        <p>
+            Obrigado por cada momento, cada sorriso, cada abraço e cada segundo ao seu lado.
+            Você é meu amor, minha paz e meu futuro.
+        </p>
+
+        <button class="forever-btn" onclick="openFinal()">💍 Para Sempre?</button>
+    </section>
+
+    <!-- TELA FINAL -->
+    <div class="final-screen" id="finalScreen">
+        <h1>❤️ SIM ❤️</h1>
+        <p>E foi aqui que começou o nosso para sempre...</p>
+    </div>
+
+    <!-- ÁUDIO -->
+    <audio id="player" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* CONTADOR */
+        const startDate = new Date(2026, 4, 16, 0, 0, 0);
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            d.innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            h.innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            m.innerText = Math.floor((diff / (1000 * 60)) % 60);
+            s.innerText = Math.floor((diff / 1000) % 60);
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        /* SLIDES */
+        let current = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slideText = document.getElementById('slideText');
+
+        const texts = [
+            "Você é meu lugar favorito ❤️",
+            "Nosso amor é infinito ✨",
+            "Cada momento contigo vale ouro 💖",
+            "Meu coração escolheu você 💞",
+            "Para sempre nós ♾️"
+        ];
+
+        function nextSlide() {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+            slideText.innerText = texts[current % texts.length];
+        }
+
+        setInterval(nextSlide, 4500);
+
+        /* MÚSICA */
+        const player = document.getElementById('player');
+
+        function toggleMusic() {
+            if (player.paused) {
+                player.play();
+            } else {
+                player.pause();
+            }
+        }
+
+        document.addEventListener('click', () => {
+            if (player.paused) {
+                player.play();
+            }
+        }, { once: true });
+
+        /* ESTRELAS */
+        const stars = document.querySelector('.stars');
+
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            stars.appendChild(star);
+        }
+
+        /* PARTÍCULAS */
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = 10 + Math.random() * 10 + 's';
+            document.body.appendChild(p);
+        }
+
+        /* HEARTS */
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = '-20px';
+            h.style.fontSize = Math.random() * 20 + 15 + 'px';
+            h.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(h);
+
+            setTimeout(() => {
+                h.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        /* LIGHTBOX */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        document.querySelectorAll('.horizontal-gallery img').forEach(img => {
+            img.onclick = () => {
+                lightbox.style.display = 'flex';
+                lightboxImg.src = img.src;
+            }
+        });
+
+        lightbox.onclick = () => {
+            lightbox.style.display = 'none';
+        }
+
+        /* CARTAS */
+        document.querySelectorAll('.letter').forEach(letter => {
+            letter.onclick = () => {
+                letter.classList.toggle('open');
+            }
+        });
+
+        /* FRASES */
+        const phrases = [
+            "Você é o amor da minha vida ❤️",
+            "Meu coração pertence a você 💖",
+            "Você ilumina meus dias ✨",
+            "Seu abraço é meu lar 🏡",
+            "Eu escolheria você mil vezes 💞",
+            "Você é meu sonho realizado 🌹",
+            "Meu mundo ficou melhor com você ❤️",
+            "Te amar é minha parte favorita ✨",
+            "Você é meu para sempre ♾️",
+            "Seu sorriso é meu vício 😊",
+            "Você faz minha vida valer a pena ❤️",
+            "Meu amor por você é infinito 💖",
+            "Você é minha paz 🌙",
+            "Meu coração bate por você ❤️",
+            "Você é meu destino 💞",
+            "Você é minha pessoa favorita ✨",
+            "Com você tudo é melhor ❤️",
+            "Você é meu universo 🌌",
+            "Te amo mais a cada dia 💖",
+            "Nosso amor é eterno ❤️"
+        ];
+
+        /* EXPLOSÃO */
+        function explodeHeart(event) {
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            document.getElementById('phrase').innerText = randomPhrase;
+
+            const heart = event.currentTarget;
+
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'explosion';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.setProperty('--x', (Math.random() * 300 - 150) + 'px');
+                particle.style.setProperty('--y', (Math.random() * 300 - 150) + 'px');
+
+                heart.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 800);
+            }
+        }
+
+        /* FINAL */
+        function openFinal() {
+            document.getElementById('finalScreen').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
